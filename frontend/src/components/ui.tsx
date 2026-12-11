@@ -86,20 +86,20 @@ const TONS = {
 
 /** Pílula de status, como "Pago" ou "No prazo" nos cartões do quadro. */
 export function Pill({ tone = "muted", children }: { tone?: keyof typeof TONS; children: ReactNode }) {
-  return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium ${TONS[tone]}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${TONS[tone]}`}>{children}</span>;
 }
 
 export function SourceBadge({ fonte }: { fonte: Fonte | undefined }) {
   if (!fonte || fonte === "ao_vivo") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-md bg-up/10 px-2.5 py-1 text-xs text-up">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-up/10 px-2.5 py-1 text-xs text-up">
         <span className="h-1.5 w-1.5 rounded-full bg-up" /> Dados ao vivo
       </span>
     );
   }
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-md bg-warn/10 px-2.5 py-1 text-xs text-warn"
+      className="inline-flex items-center gap-1.5 rounded-full bg-warn/10 px-2.5 py-1 text-xs text-warn"
       title="Yahoo Finance ou Banco Central indisponíveis: exibindo dados locais de demonstração."
     >
       <WifiOff size={12} /> {fonte === "misto" ? "Parte offline" : "Modo offline"}

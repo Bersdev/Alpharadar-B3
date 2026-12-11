@@ -4,11 +4,11 @@ import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 type Tema = "light" | "dark";
-const CHAVE = "alpharadar-tema";
+const CHAVE = "aguiainvest-tema";
 
 function assinar(aviso: () => void) {
-  window.addEventListener("alpharadar-tema", aviso);
-  return () => window.removeEventListener("alpharadar-tema", aviso);
+  window.addEventListener("aguiainvest-tema", aviso);
+  return () => window.removeEventListener("aguiainvest-tema", aviso);
 }
 const lerTema = (): Tema => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
@@ -19,7 +19,7 @@ function definirTema(t: Tema) {
   } catch {
     /* armazenamento bloqueado: o tema vale só nesta visita */
   }
-  window.dispatchEvent(new Event("alpharadar-tema"));
+  window.dispatchEvent(new Event("aguiainvest-tema"));
 }
 
 /** Botão único (sol/lua) para a barra superior: alterna o tema sem depender do menu lateral. */

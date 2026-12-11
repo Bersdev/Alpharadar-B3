@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 // Roda antes da primeira pintura: aplica o tema salvo (ou o do sistema) e evita o "piscar" claro/escuro.
-const SCRIPT_TEMA = `(function(){try{var t=localStorage.getItem("alpharadar-tema");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}})();`;
+const SCRIPT_TEMA = `(function(){try{var t=localStorage.getItem("aguiainvest-tema");if(t!=="light"&&t!=="dark"){t="dark"}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

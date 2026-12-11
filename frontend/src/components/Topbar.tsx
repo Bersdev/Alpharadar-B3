@@ -96,7 +96,7 @@ export function Topbar() {
 
       <Link
         href="/analista-ia"
-        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand px-3.5 py-2 text-sm font-medium text-white shadow-sm hover:brightness-110"
+        className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-on-brand shadow-[0_10px_30px_-12px_var(--brand)] hover:brightness-110"
       >
         <Sparkles size={15} /> <span className="hidden sm:inline">Perguntar à IA</span>
       </Link>

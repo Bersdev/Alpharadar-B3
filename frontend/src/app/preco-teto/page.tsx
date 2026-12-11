@@ -183,7 +183,7 @@ export default function PrecoTetoPage() {
         <div className="card py-12 text-center">
           <p className="font-medium">Nenhum ativo atende a todos os critérios.</p>
           <p className="mt-1 text-sm text-muted">Afrouxe o dividend yield ou o ROE mínimo, ou limpe os critérios.</p>
-          <button onClick={limparFiltros} className="mt-4 rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white hover:brightness-110">
+          <button onClick={limparFiltros} className="mt-4 rounded-xl bg-brand px-4 py-2 text-sm font-medium text-on-brand hover:brightness-110">
             Limpar critérios
           </button>
         </div>

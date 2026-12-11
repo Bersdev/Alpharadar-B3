@@ -59,7 +59,7 @@ export default function AprenderPage() {
         <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {PASSOS.map((p, i) => (
             <li key={p.titulo} className="rounded-2xl border border-line bg-raised/50 p-4">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-sm font-semibold text-white">{i + 1}</span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-brand text-sm font-semibold text-on-brand">{i + 1}</span>
               <h3 className="mt-3 font-semibold">{p.titulo}</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted">{p.texto}</p>
               <Link href={p.href} className="mt-3 inline-block text-sm font-medium text-brand hover:underline">{p.acao}</Link>

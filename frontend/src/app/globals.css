@@ -7,33 +7,38 @@
   O tema vem do atributo data-theme no <html> (definido antes da pintura, sem "piscar").
 */
 :root {
-  --bg: #f1f1f4;
+  --bg: #f3f6f9;
   --surface: #ffffff;
-  --raised: #f4f4f7;
-  --line: #e7e7ec;
-  --text: #121216;
-  --muted: #6e6e7a;
-  --brand: #2f64ff;
-  --brand-soft: #2f64ff1f;
-  --up: #15a34a;
-  --down: #dc3545;
+  --raised: #eef2f6;
+  --line: #e0e6ed;
+  --text: #0b1220;
+  --muted: #5b6678;
+  --brand: #059669;
+  --brand-soft: #0596691f;
+  --on-brand: #ffffff;
+  --gold: #d97706;
+  --up: #059669;
+  --down: #dc2626;
   --warn: #d97706;
-  --shadow: 0 1px 2px rgb(20 20 40 / 0.04), 0 6px 20px rgb(20 20 40 / 0.05);
+  --shadow: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px rgb(11 18 32 / 0.05);
 }
 
+/* Escuro: azul-marinho profundo, verde-esmeralda e ouro (a cor das moedas da marca). */
 :root[data-theme="dark"] {
-  --bg: #000000;
-  --surface: #0b0b0c;
-  --raised: #151517;
-  --line: #1f1f23;
-  --text: #f5f5f6;
-  --muted: #8c8c95;
-  --brand: #4c7dff;
-  --brand-soft: #4c7dff2b;
-  --up: #22c55e;
-  --down: #f0524f;
-  --warn: #f59e0b;
-  --shadow: none;
+  --bg: #05070d;
+  --surface: #0b1220;
+  --raised: #111a2b;
+  --line: #1b2638;
+  --text: #f1f5f9;
+  --muted: #8b96a8;
+  --brand: #34d399;
+  --brand-soft: #34d3992b;
+  --on-brand: #04120c;
+  --gold: #fbbf24;
+  --up: #34d399;
+  --down: #f87171;
+  --warn: #fbbf24;
+  --shadow: 0 0 0 1px rgb(52 211 153 / 0.03), 0 18px 40px -24px rgb(0 0 0 / 0.8);
 }
 
 @theme inline {
@@ -45,6 +50,8 @@
   --color-muted: var(--muted);
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-gold: var(--gold);
   --color-up: var(--up);
   --color-down: var(--down);
   --color-warn: var(--warn);
@@ -74,7 +81,7 @@ body {
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  border-radius: 14px;
   box-shadow: var(--shadow);
 }
 
@@ -96,13 +103,28 @@ body {
   animation-play-state: paused;
 }
 
-/* Varredura do radar na marca. */
-@keyframes sweep {
+/* Marca: moedas em órbita ao redor da águia e leve flutuação das próprias moedas. */
+@keyframes orbita {
   to { transform: rotate(360deg); }
 }
-.radar-sweep {
-  animation: sweep 6s linear infinite;
-  transform-origin: 50% 50%;
+.logo-orbita {
+  animation: orbita 16s linear infinite;
+  transform-origin: 32px 32px;
+}
+/* Contra-giro: o "$" de cada moeda continua em pé enquanto a órbita gira. */
+.logo-moeda {
+  animation: orbita 16s linear infinite reverse;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Brilho esmeralda de fundo, como nas páginas de referência. */
+body {
+  background-image: radial-gradient(900px 420px at 80% -10%, rgb(52 211 153 / 0.07), transparent 70%);
+  background-attachment: fixed;
+}
+:root:not([data-theme="dark"]) body {
+  background-image: none;
 }
 
 /* Ícones 3D: leve flutuação ao passar o mouse no cartão. */
@@ -115,7 +137,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tape-track, .radar-sweep { animation: none; }
+  .tape-track, .logo-orbita, .logo-moeda { animation: none; }
   .icon3d, .card:hover .icon3d { transition: none; transform: none; }
 }
 

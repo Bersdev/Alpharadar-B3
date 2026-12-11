@@ -98,7 +98,7 @@ export default function CarteiraPage() {
                   <input inputMode="decimal" value={pm} onChange={(e) => setPm(e.target.value)} placeholder={selecionado ? fmtNum(selecionado.cotacao) : "0,00"} className="w-full rounded-xl border border-line bg-raised px-3 py-2 text-text" required />
                 </label>
               </div>
-              <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 font-medium text-white hover:brightness-110">
+              <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 font-medium text-on-brand hover:brightness-110">
                 <Plus size={16} /> Adicionar à carteira
               </button>
               <p className="text-xs leading-relaxed text-muted">

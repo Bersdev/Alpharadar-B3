@@ -166,7 +166,7 @@ function Conteudo({ d }: { d: DetalheAtivo }) {
             {d.comunicados_cvm.map((c, i) => (
               <li key={`${c.data}-${i}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5 first:pt-0 last:pb-0">
                 <span>
-                  <span className={`mr-2 rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${c.categoria === "Fato Relevante" ? "bg-brand text-white" : "bg-raised text-muted"}`}>
+                  <span className={`mr-2 rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${c.categoria === "Fato Relevante" ? "bg-brand text-on-brand" : "bg-raised text-muted"}`}>
                     {c.categoria}
                   </span>
                   {c.assunto || "Sem assunto informado"}
@@ -291,7 +291,7 @@ function AnaliseIA({ ticker }: { ticker: string }) {
         <button
           onClick={gerar}
           disabled={carregando}
-          className="inline-flex items-center gap-2 rounded-md bg-brand px-3.5 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md bg-brand px-3.5 py-2 text-sm font-semibold text-on-brand hover:brightness-110 disabled:opacity-60"
         >
           {carregando ? <Loader2 size={15} className="animate-spin" /> : <Cpu size={15} />}
           {carregando ? "Gerando análise…" : "Gerar análise de risco via IA Python"}

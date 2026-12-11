@@ -58,7 +58,7 @@ export function Sidebar() {
                   onClick={() => setAberto(false)}
                   aria-current={ativo ? "page" : undefined}
                   className={`flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] transition-colors ${
-                    ativo ? "bg-raised font-semibold text-text" : "text-muted hover:bg-raised/70 hover:text-text"
+                    ativo ? "bg-brand-soft font-semibold text-text" : "text-muted hover:bg-raised/70 hover:text-text"
                   }`}
                 >
                   <Icon size={16} strokeWidth={ativo ? 2.2 : 1.8} className={ativo ? "text-brand" : ""} />
@@ -74,10 +74,10 @@ export function Sidebar() {
 
   const marca = (
     <Link href="/dashboard" className="flex items-center gap-2.5">
-      <Logo size={30} />
+      <Logo size={36} />
       <span className="leading-tight">
         <span className="wide block text-[15px] font-semibold">
-          Águia<span className="text-muted">Invest</span>
+          Águia<span className="text-brand">Invest</span>
         </span>
         <span className="block text-[11px] text-muted">Bolsa, FIIs e renda fixa</span>
       </span>

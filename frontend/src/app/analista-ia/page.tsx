@@ -73,7 +73,7 @@ export default function AnalistaIAPage() {
           <button
             type="submit"
             disabled={carregando || !pergunta.trim()}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 font-semibold text-white hover:brightness-110 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 font-semibold text-on-brand hover:brightness-110 disabled:opacity-50"
           >
             {carregando ? <Loader2 size={16} className="animate-spin" /> : <SendHorizontal size={16} />}
             <span className="hidden sm:inline">Perguntar</span>
