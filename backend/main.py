@@ -1,5 +1,5 @@
 """
-main.py — Servidor FastAPI do AlphaRadar B3
+main.py — Servidor FastAPI do ÁguiaInvest
 =============================================
 
 Como rodar (dentro da pasta backend/):
@@ -56,10 +56,10 @@ async def ciclo_de_vida(_: FastAPI):
 
 app = FastAPI(
     lifespan=ciclo_de_vida,
-    title="AlphaRadar B3 API",
+    title="ÁguiaInvest API",
     version="1.0.0",
     description=(
-        "Motor financeiro em Python do AlphaRadar B3: Preço-Teto (Bazin histórico e projetivo), "
+        "Motor financeiro em Python do ÁguiaInvest: Preço-Teto (Bazin histórico e projetivo), "
         "Preço Justo de Graham, Score Alpha (0–100), simulador de LCI/LCA/CDB/Tesouro, radar de "
         "notícias com cadeia de impacto e analista de IA. Conteúdo educativo — não é recomendação "
         "de investimento."
@@ -109,7 +109,7 @@ async def protecao_contra_abuso(request: Request, call_next):
 # A demonstração pública já vem liberada; num fork, defina CORS_ORIGINS com o endereço do seu site
 # (várias URLs separadas por vírgula).
 # Importante: CORS protege o NAVEGADOR do visitante; quem chama a API direto (curl) não é afetado por ele.
-SITE_DA_DEMONSTRACAO = "https://alpharadar-b3.up.railway.app"
+SITE_DA_DEMONSTRACAO = "https://aguiainvest.vercel.app"
 ORIGENS_PERMITIDAS = ["http://localhost:3000", "http://127.0.0.1:3000", SITE_DA_DEMONSTRACAO] + [
     o.strip().rstrip("/") for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()
 ]
@@ -235,7 +235,7 @@ def _ativos_avaliados(**premissas: Any) -> list[dict[str, Any]]:
 
 @app.get("/", tags=["Sistema"])
 def raiz() -> dict[str, str]:
-    return {"projeto": "AlphaRadar B3", "docs": "/docs", "status": "ok"}
+    return {"projeto": "ÁguiaInvest", "docs": "/docs", "status": "ok"}
 
 
 @app.get("/api/health", tags=["Sistema"])
@@ -325,7 +325,7 @@ def detalhe_ativo(ticker: str) -> dict[str, Any]:
     """Raio-X do ativo: histórico de preços, dividendos, score detalhado, risco e notícias."""
     ativo = market_service.obter_ativo(ticker)
     if ativo is None:
-        raise HTTPException(status_code=404, detail=f"Ativo {ticker.upper()} não é monitorado pelo AlphaRadar.")
+        raise HTTPException(status_code=404, detail=f"Ativo {ticker.upper()} não é monitorado pelo ÁguiaInvest.")
     sent = news_service.sentimento_por_ativo().get(ativo["ticker"], 0.0)
     hist = market_service.historico_ativo(ativo["ticker"])
     macro = market_service.indicadores_macro()

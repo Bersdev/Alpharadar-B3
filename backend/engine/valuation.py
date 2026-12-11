@@ -1,5 +1,5 @@
 """
-valuation.py — Motor de Valuation do AlphaRadar B3
+valuation.py — Motor de Valuation do ÁguiaInvest
 ====================================================
 
 Este módulo implementa, do zero e em Python puro, as fórmulas clássicas de

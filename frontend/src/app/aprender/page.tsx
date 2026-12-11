@@ -48,7 +48,7 @@ export default function AprenderPage() {
       <PageHeader
         icon="gem"
         title="Aprenda a ler os números"
-        description="Um caminho simples para decidir com convicção, e o que cada indicador do AlphaRadar significa."
+        description="Um caminho simples para decidir com convicção, e o que cada indicador do ÁguiaInvest significa."
       />
 
       <Panel title="Seis passos para decidir com mais convicção" className="mb-4">

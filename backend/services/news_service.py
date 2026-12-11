@@ -274,7 +274,7 @@ def _montar_item(titulo: str, resumo: str, data_iso: str, link: str | None, orig
 
 
 def _ler_rss(url: str, limite: int = 15, origem: str = "RSS") -> list[dict[str, Any]]:
-    conteudo = baixar(url, timeout=6, headers={"User-Agent": "AlphaRadarB3/1.0"})  # teto de 2 MB
+    conteudo = baixar(url, timeout=6, headers={"User-Agent": "AguiaInvest/1.0"})  # teto de 2 MB
     itens = []
     for item in ET.fromstring(conteudo).iter("item"):
         titulo = (item.findtext("title") or "").strip()

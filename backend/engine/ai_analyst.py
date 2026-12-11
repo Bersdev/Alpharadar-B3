@@ -1,5 +1,5 @@
 """
-ai_analyst.py — Copiloto de Análise do AlphaRadar B3
+ai_analyst.py — Copiloto de Análise do ÁguiaInvest
 ======================================================
 
 Funciona em DOIS modos, escolhidos automaticamente:
@@ -42,7 +42,7 @@ AVISO_LEGAL = (
 )
 MODELO_PADRAO = "claude-opus-5-5"
 
-PROMPT_SISTEMA = """Você é o analista educativo do AlphaRadar B3, um projeto de estudo sobre o mercado brasileiro.
+PROMPT_SISTEMA = """Você é o analista educativo do ÁguiaInvest, um projeto de estudo sobre o mercado brasileiro.
 Responda em português do Brasil, de forma clara e didática, para um investidor iniciante.
 Regras:
 - Use SOMENTE os números fornecidos no bloco DADOS (calculados pelo backend em Python). Não invente cotações, datas ou fatos.
@@ -115,7 +115,7 @@ def relatorio_ativo(ticker: str) -> dict[str, Any]:
     if ativo is None:
         return {
             "titulo": f"Ativo {ticker} não monitorado",
-            "resumo": "O AlphaRadar acompanha 16 ativos. Tente, por exemplo, BBAS3, PETR4 ou HGLG11.",
+            "resumo": "O ÁguiaInvest acompanha 16 ativos. Tente, por exemplo, BBAS3, PETR4 ou HGLG11.",
             "secoes": [],
             "ativos": [],
         }

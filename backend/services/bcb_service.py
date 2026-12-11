@@ -49,7 +49,7 @@ def buscar_serie(codigo: int) -> tuple[float, str]:
     resposta = requests.get(
         URL_SGS.format(codigo=codigo),
         timeout=TIMEOUT_SEGUNDOS,
-        headers={"Accept": "application/json", "User-Agent": "AlphaRadarB3/1.0"},
+        headers={"Accept": "application/json", "User-Agent": "AguiaInvest/1.0"},
     )
     resposta.raise_for_status()               # erro HTTP (4xx/5xx) vira exceção
     dados = resposta.json()

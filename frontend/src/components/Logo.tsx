@@ -1,4 +1,4 @@
-// Marca do AlphaRadar: uma tela de radar com varredura (SVG autoral).
+// Marca do ÁguiaInvest: uma tela de radar com varredura (SVG autoral).
 export function Logo({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">

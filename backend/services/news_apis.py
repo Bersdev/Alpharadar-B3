@@ -35,7 +35,7 @@ from services.http_seguro import baixar
 logger = logging.getLogger("alpharadar.newsapis")
 
 TIMEOUT = 8
-HEADERS = {"User-Agent": "AlphaRadarB3/1.0"}
+HEADERS = {"User-Agent": "AguiaInvest/1.0"}
 
 # Busca focada em mercado brasileiro (sintaxe de busca simples com OR).
 CONSULTA_PT = "Selic OR Copom OR Ibovespa OR dólar OR dividendos OR \"fundos imobiliários\" OR Petrobras OR Vale OR inflação"

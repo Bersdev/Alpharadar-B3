@@ -1,5 +1,5 @@
 # ============================================================
-# AlphaRadar B3 — dependências do backend (Python 3.11+)
+# ÁguiaInvest — dependências do backend (Python 3.11+)
 # Instale com:  pip install -r requirements.txt
 #
 # Versões FIXADAS (==) de propósito: um build nunca puxa, sozinho, uma versão nova e não testada

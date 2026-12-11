@@ -9,7 +9,7 @@ import "./globals.css";
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AlphaRadar B3",
+  title: "ÁguiaInvest",
   description: "Preço-teto, Score Alpha, renda fixa e radar de notícias da bolsa brasileira — motor em Python.",
 };
 

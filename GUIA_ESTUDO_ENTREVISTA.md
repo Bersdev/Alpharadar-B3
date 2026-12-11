@@ -1,4 +1,4 @@
-# Guia de estudo do AlphaRadar B3
+# Guia de estudo do ÁguiaInvest
 
 Este guia explica, arquivo por arquivo, o backend em Python. A ideia é que você consiga abrir cada arquivo, entender o que ele faz e explicar numa entrevista com as suas palavras.
 

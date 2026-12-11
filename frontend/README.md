@@ -1,4 +1,4 @@
-# AlphaRadar B3 — Frontend
+# ÁguiaInvest — Frontend
 
 Dashboard em Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 + Recharts.
 

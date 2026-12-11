@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-#  AlphaRadar B3 — inicia backend (FastAPI) e frontend (Next.js)
+#  ÁguiaInvest — inicia backend (FastAPI) e frontend (Next.js)
 #  Uso (Linux/macOS):  chmod +x iniciar_projeto.sh && ./iniciar_projeto.sh
 # ============================================================
 set -euo pipefail

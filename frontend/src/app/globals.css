@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  AlphaRadar B3 — tokens visuais, em dois temas.
+  ÁguiaInvest — tokens visuais, em dois temas.
   Claro: fundo cinza-gelo com cartões brancos e sombra suave.
   Escuro: tema OLED, preto absoluto (pixels apagados em telas OLED) com cartões quase pretos.
   O tema vem do atributo data-theme no <html> (definido antes da pintura, sem "piscar").

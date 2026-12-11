@@ -1,4 +1,4 @@
-# Especificação do Projeto: AlphaRadar B3 (Python FastAPI + Next.js)
+# Especificação do Projeto: ÁguiaInvest (Python FastAPI + Next.js)
 
 ## Visão Geral e Originalidade
 Plataforma autoral e open-source de acompanhamento de investimentos brasileiros (Ações da B3, Fundos Imobiliários - FIIs, LCI, LCA, CDB e Tesouro Direto) com atualização em tempo real, radar de notícias com impacto cruzado e analista de Inteligência Artificial.

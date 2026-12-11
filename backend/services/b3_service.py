@@ -249,7 +249,7 @@ def cotacoes_brapi(tickers: list[str]) -> dict[str, dict[str, float]]:
     if time.monotonic() < _pausa_ate:
         return {}
     token = os.getenv("BRAPI_TOKEN", "").strip()
-    cabecalhos = {"User-Agent": "AlphaRadarB3/1.0"}
+    cabecalhos = {"User-Agent": "AguiaInvest/1.0"}
     if token:
         cabecalhos["Authorization"] = f"Bearer {token}"
     if token and not _plano_gratuito:

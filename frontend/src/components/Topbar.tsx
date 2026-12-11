@@ -28,7 +28,7 @@ export function Topbar() {
   const [busca, setBusca] = useState("");
   const [aviso, setAviso] = useState(false);
   const rota = Object.keys(TITULOS).find((r) => pathname.startsWith(r));
-  const [titulo, sufixo] = rota ? TITULOS[rota] : ["AlphaRadar", "B3"];
+  const [titulo, sufixo] = rota ? TITULOS[rota] : ["Águia", "Invest"];
 
   useEffect(() => {
     const atalho = (e: KeyboardEvent) => {

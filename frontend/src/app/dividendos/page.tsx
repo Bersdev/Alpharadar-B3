@@ -65,7 +65,7 @@ export default function DividendosPage() {
           </p>
         </Panel>
 
-        <Panel title="Como o AlphaRadar estima o dividendo do ano">
+        <Panel title="Como o ÁguiaInvest estima o dividendo do ano">
           <ol className="space-y-2 text-sm leading-relaxed text-muted">
             <li><strong className="text-text">1.</strong> Parte do lucro por ação (LPA) dos últimos 12 meses <InfoTip termo="lpa" />.</li>
             <li><strong className="text-text">2.</strong> Aplica o crescimento esperado do lucro (limitado entre -10% e +20%).</li>

@@ -2,7 +2,7 @@
 
 ## O que é público por desenho
 
-O AlphaRadar B3 **não tem login nem dados de usuário no servidor**. Todas as rotas da API são públicas e somente
+O ÁguiaInvest **não tem login nem dados de usuário no servidor**. Todas as rotas da API são públicas e somente
 de leitura ou de cálculo: cotações, indicadores, simuladores e o analista de IA. Não existe rota que grave, altere ou
 apague dados.
 

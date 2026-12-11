@@ -110,9 +110,9 @@ def test_limite_geral_vale_para_toda_rota_api_e_o_429_leva_cors(cliente, monkeyp
     monkeypatch.setattr(main.limite_geral, "por_ip", 4)
     codigos = [cliente.get("/api/health").status_code for _ in range(6)]
     assert codigos == [200, 200, 200, 200, 429, 429]
-    r = cliente.get("/api/health", headers={"Origin": "https://alpharadar-b3.up.railway.app"})
+    r = cliente.get("/api/health", headers={"Origin": "https://aguiainvest.vercel.app"})
     assert r.status_code == 429
-    assert r.headers["access-control-allow-origin"] == "https://alpharadar-b3.up.railway.app"  # o site consegue ler o 429
+    assert r.headers["access-control-allow-origin"] == "https://aguiainvest.vercel.app"  # o site consegue ler o 429
     assert r.headers["x-content-type-options"] == "nosniff"
 
 

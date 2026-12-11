@@ -77,7 +77,7 @@ export function Sidebar() {
       <Logo size={30} />
       <span className="leading-tight">
         <span className="wide block text-[15px] font-semibold">
-          alpharadar<span className="text-muted">.b3</span>
+          Águia<span className="text-muted">Invest</span>
         </span>
         <span className="block text-[11px] text-muted">Bolsa, FIIs e renda fixa</span>
       </span>

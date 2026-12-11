@@ -1,5 +1,5 @@
 """
-fixed_income.py — Simulador de Renda Fixa do AlphaRadar B3
+fixed_income.py — Simulador de Renda Fixa do ÁguiaInvest
 ============================================================
 
 Compara, mês a mês, quanto rende o mesmo dinheiro aplicado em:

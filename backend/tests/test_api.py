@@ -89,9 +89,9 @@ def test_cors_so_libera_o_proprio_site(cliente):
         return r.headers.get("access-control-allow-origin")
 
     assert origem("http://localhost:3000") == "http://localhost:3000"
-    assert origem("https://alpharadar-b3.up.railway.app") == "https://alpharadar-b3.up.railway.app"
+    assert origem("https://aguiainvest.vercel.app") == "https://aguiainvest.vercel.app"
     assert origem("https://site-malicioso.com") is None
-    assert origem("https://qualquer-outro.up.railway.app") is None  # nem domínios da Railway de terceiros
+    assert origem("https://qualquer-outro.vercel.app") is None  # nem domínios da Vercel de terceiros
 
 
 def test_ip_do_cliente_so_confia_nos_cabecalhos_vindos_de_proxy_interno(cliente):

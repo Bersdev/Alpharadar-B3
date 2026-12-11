@@ -74,7 +74,7 @@ def _link_da_cvm(link: str) -> str | None:
 
 def _ler_ano(ano: int, desde: date) -> list[dict[str, Any]]:
     """Baixa e filtra o arquivo IPE de um ano. Levanta exceção se a fonte falhar (quem chama decide)."""
-    bruto = baixar(URL_IPE.format(ano=ano), timeout=20, max_bytes=LIMITE_ZIP, headers={"User-Agent": "AlphaRadarB3/1.0"})
+    bruto = baixar(URL_IPE.format(ano=ano), timeout=20, max_bytes=LIMITE_ZIP, headers={"User-Agent": "AguiaInvest/1.0"})
     with zipfile.ZipFile(io.BytesIO(bruto)) as arquivo:
         nomes = [n for n in arquivo.namelist() if n.lower().endswith(".csv")]
         if not nomes:

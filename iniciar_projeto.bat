@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  AlphaRadar B3 - inicia backend (FastAPI) e frontend (Next.js)
+REM  AguiaInvest - inicia backend (FastAPI) e frontend (Next.js)
 REM  Basta dar dois cliques neste arquivo no Windows.
 REM ============================================================
 chcp 65001 >nul
@@ -23,10 +23,10 @@ if not exist "frontend\node_modules" (
 )
 
 echo [3/4] Iniciando backend Python em http://localhost:8000 ...
-start "AlphaRadar - Backend (FastAPI)" cmd /k "cd /d "%~dp0backend" && .venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000"
+start "AguiaInvest - Backend (FastAPI)" cmd /k "cd /d "%~dp0backend" && .venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000"
 
 echo [4/4] Iniciando frontend em http://localhost:3000 ...
-start "AlphaRadar - Frontend (Next.js)" cmd /k "cd /d "%~dp0frontend" && npm run dev"
+start "AguiaInvest - Frontend (Next.js)" cmd /k "cd /d "%~dp0frontend" && npm run dev"
 
 timeout /t 8 /nobreak >nul
 start "" http://localhost:3000

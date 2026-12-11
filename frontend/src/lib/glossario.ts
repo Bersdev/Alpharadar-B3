@@ -1,4 +1,4 @@
-// Glossário do AlphaRadar: usado nas dicas (?) ao lado dos indicadores e na página Aprender.
+// Glossário do ÁguiaInvest: usado nas dicas (?) ao lado dos indicadores e na página Aprender.
 // Texto educativo e simplificado: não substitui a leitura dos relatórios das empresas.
 
 export interface Termo {
@@ -23,7 +23,7 @@ export const GLOSSARIO = {
     grupo: "Valuation",
     curto: "Usa os dividendos que a empresa JÁ pagou nos últimos 12 meses, divididos pelo yield mínimo (6% ao ano no método original).",
     longo:
-      "Criado por Décio Bazin (livro \"Faça Fortuna com Ações\", 1992). Olha para trás: se a empresa teve um ano atípico de dividendos, o teto fica distorcido. Por isso o AlphaRadar mostra também o teto projetivo.",
+      "Criado por Décio Bazin (livro \"Faça Fortuna com Ações\", 1992). Olha para trás: se a empresa teve um ano atípico de dividendos, o teto fica distorcido. Por isso o ÁguiaInvest mostra também o teto projetivo.",
     formula: "Teto = dividendos dos últimos 12 meses ÷ 6%",
   },
   preco_teto_projetivo: {
@@ -53,7 +53,7 @@ export const GLOSSARIO = {
   score_alpha: {
     nome: "Score Alpha",
     grupo: "Valuation",
-    curto: "Nota de 0 a 100 do AlphaRadar: 5 pilares de 20 pontos (margem, dividendos, rentabilidade, dívida e notícias).",
+    curto: "Nota de 0 a 100 do ÁguiaInvest: 5 pilares de 20 pontos (margem, dividendos, rentabilidade, dívida e notícias).",
     longo:
       "Métrica própria do projeto, desenhada para ser auditável: cada pilar mostra o indicador que gerou a nota. Serve para ordenar e filtrar ideias, não para decidir sozinha. Bancos, seguradoras e FIIs recebem nota neutra no pilar de dívida porque o indicador não se aplica a eles.",
   },
@@ -220,7 +220,7 @@ export const GLOSSARIO = {
     nome: "Apetite a risco (risk-on / risk-off)",
     grupo: "Mercado global",
     curto: "Leitura do dia: investidores buscam ativos de risco (risk-on) ou se protegem (risk-off).",
-    longo: "O termômetro do AlphaRadar combina VIX, S&P 500, dólar global e Ibovespa. Descreve o dia, não prevê o futuro.",
+    longo: "O termômetro do ÁguiaInvest combina VIX, S&P 500, dólar global e Ibovespa. Descreve o dia, não prevê o futuro.",
   },
 } satisfies Record<string, Termo>;
 

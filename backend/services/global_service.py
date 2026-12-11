@@ -282,7 +282,7 @@ def _buscar_agenda() -> list[dict[str, Any]]:
     eventos: list[dict[str, Any]] = []
     for url in URLS_AGENDA:
         try:
-            bruto = json.loads(baixar(url, timeout=15, headers={"User-Agent": "Mozilla/5.0 AlphaRadarB3"}))
+            bruto = json.loads(baixar(url, timeout=15, headers={"User-Agent": "Mozilla/5.0 AguiaInvest"}))
         except Exception as erro:  # noqa: BLE001
             logger.warning("Agenda %s indisponível: %s", url.rsplit("/", 1)[-1], type(erro).__name__)
             continue
