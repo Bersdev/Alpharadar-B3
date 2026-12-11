@@ -110,6 +110,20 @@ def test_ip_do_cliente_so_confia_nos_cabecalhos_vindos_de_proxy_interno(cliente)
     assert main._ip_do_cliente(Req("100.64.0.11")) == "100.64.0.11"
 
 
+def test_ip_do_cliente_no_render_vem_do_cabecalho_da_cloudflare(monkeypatch):
+    class Req:
+        headers = {"cf-connecting-ip": "191.37.37.101", "x-forwarded-for": "9.9.9.9, 191.37.37.101"}
+        client = type("C", (), {"host": "10.0.0.5"})()
+
+    monkeypatch.setenv("RENDER", "true")
+    assert main._ip_do_cliente(Req()) == "191.37.37.101"
+    # fora do Render o cabeçalho pode ser forjado, então é ignorado
+    monkeypatch.delenv("RENDER")
+    assert main._ip_do_cliente(Req()) == "191.37.37.101"
+    Req.headers = {"cf-connecting-ip": "7.7.7.7"}
+    assert main._ip_do_cliente(Req()) == "10.0.0.5"
+
+
 def test_ip_falso_no_cabecalho_nao_burla_o_limite_por_ip(monkeypatch):
     monkeypatch.setattr(main.limite_ia, "por_ip", 3)
     main.limite_ia.limpar()

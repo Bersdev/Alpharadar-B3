@@ -18,7 +18,7 @@ apague dados.
 | Corpo de pedido gigante | Máximo de 16 KB (`413`) e `Content-Length` obrigatório nos POST (`411`). Campos com tamanho e faixa validados (Pydantic). |
 | Custo de CPU por pedido | O simulador de renda fixa foi vetorizado: 360 meses caíram de ~460 ms para ~45 ms. |
 | Memória e cache | Cache com tamanho máximo e **uma** busca por chave (vários pedidos simultâneos com cache frio não repetem as consultas lentas). |
-| IP falsificado | Os cabeçalhos de IP só são lidos quando a conexão vem de um proxy interno (Railway); o `X-Real-IP` é sobrescrito pela plataforma. Visitante direto tem o cabeçalho ignorado. |
+| IP falsificado | Os cabeçalhos de IP só são lidos quando a conexão vem de um proxy interno (Railway); o `X-Real-IP` é sobrescrito pela plataforma. Visitante direto tem o cabeçalho ignorado. No Render, vale o `CF-Connecting-IP` gravado pela Cloudflare; fora dele esse cabeçalho é ignorado. |
 | Prompt injection na IA | A pergunta e as manchetes vão entre tags, sem `<` e `>`, com instruções de tratá-las só como informação. O modelo recebe números já calculados e não tem ferramentas. |
 | Fontes externas maliciosas | Downloads com teto de 2 MB e só `http(s)`; RSS lido com `defusedxml` (sem XXE); links de notícias só `http(s)` (sem `javascript:`). |
 | Vazamento de segredos | Chaves só em variáveis de ambiente; `.env` ignorado pelo Git; logs registram só o tipo do erro, nunca a mensagem (que pode conter URLs com chaves). Varredura automática no CI (`backend/scripts/verificar_segredos.py`). |
@@ -34,7 +34,7 @@ apague dados.
 
 ## Segredos
 
-Chaves de API ficam só em variáveis de ambiente (`backend/.env` localmente, painel da Railway em produção).
+Chaves de API ficam só em variáveis de ambiente (`backend/.env` localmente, painel da hospedagem em produção).
 O arquivo `.env` está no `.gitignore`; o `.env.example` traz apenas os nomes, sem valores. **Nunca** coloque chaves
 em variáveis `NEXT_PUBLIC_*` do frontend: elas vão para o navegador de todos os visitantes. Antes de cada commit:
 

@@ -160,20 +160,25 @@ O GitHub Actions (`.github/workflows/ci.yml`) roda a varredura de segredos, os t
 
 ---
 
-## Publicar na Railway
+## Publicar de graça (Render + Vercel)
 
-O projeto tem dois serviços no mesmo repositório: a API Python e o site Next.js.
+O projeto tem duas partes no mesmo repositório: a API Python vai para o Render e o site Next.js para a Vercel.
 
-**1. Serviço da API (`backend`)**
-1. Na Railway: **New Project → Deploy from GitHub repo** e escolha este repositório.
-2. Em **Settings → Source → Root Directory**, defina `/backend`. O `railway.json` já traz o comando de início e o teste de saúde (`/api/health`).
-3. Em **Settings → Networking**, clique em **Generate Domain** e copie o endereço (algo como `https://alpharadar-api.up.railway.app`).
-4. Em **Variables**, adicione (todas opcionais): `GROQ_API_KEY`, `GEMINI_API_KEY`, `NEWS_RSS_URLS` e as chaves de notícias do `backend/.env.example`. O CORS libera só o site da demonstração e o ambiente local; no seu fork, defina `CORS_ORIGINS` com o endereço do seu site.
+**1. API no Render**
+1. No Render: **New → Blueprint** e escolha este repositório. O `render.yaml` já traz os comandos e o teste de saúde (`/api/health`).
+2. Preencha as chaves `GROQ_API_KEY` e `GEMINI_API_KEY` (opcionais). `CORS_ORIGINS` pode ficar vazio por enquanto. As chaves de notícias do `backend/.env.example` podem ser adicionadas depois em **Environment**.
+3. Copie o endereço público da API (algo como `https://alpharadar-api.onrender.com`).
 
-**2. Serviço do site (`frontend`)**
-1. No mesmo projeto: **New → GitHub Repo** (o mesmo repositório) e defina o Root Directory como `/frontend`.
-2. Em **Variables**, defina `NEXT_PUBLIC_API_URL` com o endereço da API do passo anterior, **sem barra no final**. Faça isso antes do build: o Next.js grava esse valor no código ao compilar.
-3. Gere o domínio público em **Settings → Networking**.
+**2. Site na Vercel**
+1. Na Vercel: **Add New → Project**, escolha este repositório e defina o Root Directory como `frontend`.
+2. Crie a variável `NEXT_PUBLIC_API_URL` com o endereço da API, **sem barra no final**. Faça isso antes do build: o Next.js grava esse valor no código ao compilar.
+3. Publique e copie o endereço do site.
+
+**3. Liberar o site na API**
+
+No Render, em **Environment**, defina `CORS_ORIGINS` com o endereço do site na Vercel e salve.
+
+No plano grátis, a API do Render desliga após 15 minutos sem acesso e leva cerca de 1 minuto para voltar. O plano Hobby da Vercel é só para uso não comercial. Os arquivos `railway.json` continuam no repositório para quem preferir a Railway.
 
 Observações: o Yahoo Finance pode bloquear servidores em nuvem; nesse caso o app mostra os dados de reserva com o selo "Modo offline". A rota de IA aceita 8 perguntas por minuto por IP (`AI_RATE_LIMIT_PER_MINUTE`) e 60 no total (`AI_GLOBAL_RATE_LIMIT_PER_MINUTE`) para proteger a cota gratuita.
 

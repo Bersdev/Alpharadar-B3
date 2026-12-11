@@ -147,7 +147,15 @@ def _ip_do_cliente(request: Request) -> str:
     cliente é descartado), então ele é a fonte preferida. No X-Forwarded-For o IP real vem primeiro e o
     ÚLTIMO endereço é o do proxy de borda (que muda entre pedidos): por isso o "último" só serve de
     reserva para proxies que apenas acrescentam. O teto GLOBAL de perguntas cobre qualquer falha aqui.
+
+    No Render (que define a variável RENDER), o tráfego passa pela Cloudflare, que grava o IP do visitante em
+    CF-Connecting-IP. O X-Forwarded-For de lá aceita valores enviados pelo próprio cliente, então não serve.
+    Fora do Render esse cabeçalho é ignorado, porque qualquer um poderia forjá-lo.
     """
+    if os.getenv("RENDER"):
+        visitante = request.headers.get("cf-connecting-ip", "").strip()
+        if visitante:
+            return visitante
     par = request.client.host if request.client else ""
     try:
         par_interno = not ipaddress.ip_address(par).is_global

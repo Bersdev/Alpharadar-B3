@@ -1,0 +1,21 @@
+# Blueprint do Render: descreve a API Python para ser criada em um clique
+# (New -> Blueprint -> escolha este repositório). O site Next.js vai para a Vercel.
+services:
+  - type: web
+    name: alpharadar-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8" # mesma série usada no CI
+      # sync: false = o valor é digitado no painel do Render e nunca fica no repositório
+      - key: CORS_ORIGINS # endereço do site na Vercel, sem barra no final
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
