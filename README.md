@@ -151,7 +151,7 @@ Fundamentos como LPA, VPA e ROE ficam em `fallback_b3.json` e mudam a cada balan
 ```bash
 cd backend
 pip install -r requirements-dev.txt
-pytest                                  # 81 testes: motores, API e segurança (offline, sem chaves)
+pytest                                  # 94 testes: motores, API e segurança (offline, sem chaves)
 python scripts/atualizar_fallback.py    # atualiza o catálogo de reserva com dados reais do Yahoo
 python scripts/verificar_segredos.py    # procura chaves e arquivos sensíveis nos arquivos versionados
 ```
